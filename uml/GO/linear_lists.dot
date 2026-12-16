@@ -1,0 +1,14 @@
+digraph UML {
+  graph [rankdir=TB, bgcolor="white", nodesep=0.25, ranksep=0.55, pad=0.2];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#3f526b", style=filled, fillcolor="#f5f8fc"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#53657a"];
+  interface [label="{«interface» IStructure|+ Execute(cmd, tokens)\l+ Print()\l+ Save(out) error\l+ Load(in) error\l+ GetType() byte\l}", fillcolor="#dce8f8"];
+  array [label="{Array|- data: []string\l- size, capacity: int\l|+ InsertEnd(), InsertAt()\l+ RemoveAt(), Get(), Set()\l+ Length()\l}"];
+  slist [label="{SList|- head, tail: *Node\l|+ InsertHead/Tail()\l+ InsertAfter/Before()\l+ Remove(), RemoveAfter/Before()\l+ Get(), Contains()\l+ GetAllKeys()\l}"];
+  dlist [label="{DList|- head, tail: *DNode\l|+ InsertHead/Tail()\l+ InsertAfter/Before()\l+ Remove(), RemoveAfter/Before()\l+ Get(), Contains()\l+ GetTail(), Clear()\l}"];
+  n [label="{Node|+ Data: string\l+ Next: *Node\l}"];
+  dn [label="{DNode|+ Data: string\l+ Prev, Next: *DNode\l}"];
+  interface -> {array slist dlist} [dir=back, arrowtail=empty, style=dashed];
+  slist -> n [dir=back, arrowtail=diamond];
+  dlist -> dn [dir=back, arrowtail=diamond];
+}

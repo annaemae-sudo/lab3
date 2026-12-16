@@ -1,0 +1,15 @@
+digraph UML {
+  graph [rankdir=TB, bgcolor="white", nodesep=0.25, ranksep=0.55, pad=0.2];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#3f526b", style=filled, fillcolor="#f5f8fc"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#53657a"];
+  interface [label="{«abstract» IStructure|+ execute(cmd, tokens)\l+ print()\l+ save(out) const\l+ load(in)\l+ getType() const\l}", fillcolor="#dce8f8"];
+  stack [label="{Stack|- head: Node*\l|+ insert(), remove()\l}"];
+  queue [label="{Queue|- head, tail: Node*\l|+ insert(), remove()\l}"];
+  tree [label="{CompleteTree|- root: TNode*\l- nodeCount: int\l|+ insert(), search(), check()\l+ printSnake(), isComplete()\l+ values(), length()\l}"];
+  n [label="{Node|+ data: string\l+ next: Node*\l}"];
+  tn [label="{TNode|+ data: int\l+ left, right: TNode*\l}"];
+  interface -> {stack queue tree} [dir=back, arrowtail=empty];
+  stack -> n [dir=back, arrowtail=diamond];
+  queue -> n [dir=back, arrowtail=diamond];
+  tree -> tn [dir=back, arrowtail=diamond];
+}

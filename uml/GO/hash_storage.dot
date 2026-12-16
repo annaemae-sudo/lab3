@@ -1,0 +1,17 @@
+digraph UML {
+  graph [rankdir=TB, bgcolor="white", nodesep=0.25, ranksep=0.55, pad=0.2];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#3f526b", style=filled, fillcolor="#f5f8fc"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#53657a"];
+  interface [label="{«interface» IStructure|+ Execute(cmd, tokens)\l+ Print()\l+ Save(out) error\l+ Load(in) error\l+ GetType() byte\l}", fillcolor="#dce8f8"];
+  chain [label="{HashMapChaining|- buckets: []*SList\l- capacity, size: int\l|+ Put(), Get(), Remove()\l+ Contains(), Clear()\l+ GetSize(), GetAllKeys()\l}"];
+  cuckoo [label="{HashMapCuckoo|- table1, table2, overflow: []CuckooEntry\l- capacity, size: int\l|+ Put(), Get(), Remove()\l+ Contains(), Clear()\l+ GetSize(), GetCapacity()\l}"];
+  dynamic [label="{HashTableDynamic|- table: []*SList\l- capacity, size: int\l|+ Add(), Remove(), Contains()\l+ GetSize(), GetCapacity()\l}"];
+  slist [label="{SList|- head, tail: *Node\l|+ InsertHead/Tail()\l+ InsertAfter/Before()\l+ Remove(), RemoveAfter/Before()\l+ Get(), Contains()\l+ GetAllKeys()\l}"];
+  en [label="{CuckooEntry|- key, value: string\l- used: bool\l}"];
+  storage [label="{«module» storage|+ SaveText(IStructure, Writer) error\l+ LoadText(IStructure, Reader) error\l}", fillcolor="#e8f4ec"];
+  interface -> {chain cuckoo dynamic} [dir=back, arrowtail=empty, style=dashed];
+  chain -> slist [dir=back, arrowtail=diamond];
+  dynamic -> slist [dir=back, arrowtail=diamond];
+  cuckoo -> en [dir=back, arrowtail=diamond];
+  storage -> interface [style=dashed, arrowhead=vee];
+}

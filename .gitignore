@@ -1,0 +1,6 @@
+CPP/build/
+CPP/example_stack.bin
+GO/example_stack.json
+*.gcno
+*.gcda
+*.o

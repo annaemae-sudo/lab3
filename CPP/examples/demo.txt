@@ -1,0 +1,21 @@
+CREATE M arr
+MPUSH arr "hello world"
+MPUSH arr 0 first
+PRINT arr
+CREATE S stack
+SPUSH stack "hello world"
+SPUSH stack 42
+SAVE stack example_stack.bin
+SPOP stack
+LOAD stack example_stack.bin
+PRINT stack
+CREATE T tree
+TINSERT tree 1
+TINSERT tree 2
+TINSERT tree 3
+TSNAKE tree
+TCHECK tree
+CREATE H hash
+H1_SET hash "key:1" "value with spaces"
+H1_GET hash "key:1"
+EXIT
